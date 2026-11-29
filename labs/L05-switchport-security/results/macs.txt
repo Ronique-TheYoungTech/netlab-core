@@ -1,0 +1,5 @@
+### MAC addresses (you'll need these for the defenses)
+gw   gw-sw1       
+pc1  pc1-sw1      
+pc2  pc2-sw1      
+atk  atk-sw1      
