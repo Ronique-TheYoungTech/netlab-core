@@ -26,6 +26,14 @@ Full build and rebuild steps: [docs/lab-build.md](docs/lab-build.md).
 
 Labs L06–L12 complete Tier 0. Each lab is added here when it's finished and documented.
 
+## CCNA 200-301 v2.0 labs
+
+A separate series that follows the new CCNA v2.0 exam objectives in order, each lab paired with a video walkthrough. Full index: [ccna-v2/](ccna-v2/).
+
+| Lab | Objective | Topic | Evidence |
+|---|---|---|---|
+| [Lab 01](ccna-v2/lab01-ethernet-collisions/) | 1.1 | Ethernet collisions: hub vs switch, shared half-duplex collision domain, CSMA/CD, and why switched full-duplex links don't use it | Lab guide, topology, video walkthrough |
+
 ## How the labs are documented
 
 - **Topology** as a diagram in the README
