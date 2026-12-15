@@ -1,83 +1,81 @@
 # CCNA v2.0 Lab 01 — Ethernet Collisions
 
-**Young Technologies · CCNA 200-301 v2.0 · Objective 1.1** — explain what an Ethernet collision is, identify the shared half-duplex environment where collisions matter, introduce CSMA/CD, and contrast it with modern switched full-duplex Ethernet.
+**Young Technologies · CCNA 200-301 v2.0 · Objective 1.1** — what an Ethernet collision is, the shared half-duplex environment where collisions happen, how CSMA/CD handled them, and why switched full-duplex Ethernet works differently.
 
-**Video walkthrough:** [CCNA Lab 01: Ethernet Collisions Explained | Hubs, Switches & CSMA/CD](https://youtu.be/FXWKDIW4OjI) (The Young Tech on YouTube)
+**Video walkthrough:** [CCNA Lab 01: Ethernet Collisions Explained | Hubs, Switches & CSMA/CD](https://youtu.be/FXWKDIW4OjI)
 
-**Full guide:** [lab-guide.pdf](lab-guide.pdf) — guided practice, topology diagrams and the complete recording script.
+## Files
 
-## Objectives
-
-- Define an Ethernet collision: overlapping transmissions on a shared half-duplex Ethernet medium.
-- Show the shared-medium environment where collisions are relevant (hub).
-- Explain CSMA/CD: listen, transmit, detect, back off, retry.
-- Contrast it with switched full-duplex Ethernet (switch), where CSMA/CD is not used.
-- Interpret collision counters in context, and keep them separate from CRC/FCS and input errors.
-
-## Topology
-
-Two small networks built in Cisco Packet Tracer, using copper straight-through cables.
-
-### Network A — shared Ethernet (hub)
-
-```mermaid
-graph TD
-  hub["Hub-PT<br/>Layer 1 repeater"]
-  pc0["PC0 — 192.168.1.10/24"]
-  pc1["PC1 — 192.168.1.11/24"]
-  pc0 ---|Fa0 to Port 0| hub
-  pc1 ---|Fa0 to Port 1| hub
-```
-
-One shared collision domain. The hub repeats incoming signals out its other ports and does not examine destination MAC addresses.
-
-### Network B — switched Ethernet
-
-```mermaid
-graph TD
-  sw["2960 switch"]
-  pc0["PC0 — 192.168.1.10/24"]
-  pc1["PC1 — 192.168.1.11/24"]
-  pc0 ---|Fa0 to Fa0/1| sw
-  pc1 ---|Fa0 to Fa0/2| sw
-```
-
-A separate collision domain per switch port. The switch forwards frames using MAC address information; on normal full-duplex links each device transmits and receives at the same time, and CSMA/CD is not used.
-
-## Equipment and software
-
-| Item | Detail |
+| File | What it is |
 |---|---|
-| Simulator | Cisco Packet Tracer |
-| Devices | 2 PCs (PC0, PC1), 1 Hub-PT, 1 Cisco 2960 switch |
-| Cabling | Copper straight-through |
+| [network-a-hub.pkt](network-a-hub.pkt) | Network A: PC0 and PC1 on a hub (shared Ethernet) |
+| [network-b-switch.pkt](network-b-switch.pkt) | Network B: PC0 and PC1 on a Cisco 2960 switch (switched Ethernet) |
 
-## IP addressing
+Both open in Cisco Packet Tracer.
 
-| Device | IPv4 address | Subnet mask |
-|---|---|---|
-| PC0 | 192.168.1.10 | 255.255.255.0 |
-| PC1 | 192.168.1.11 | 255.255.255.0 |
+## What is an Ethernet collision?
 
-No default gateway is needed for this same-subnet test.
+An Ethernet collision occurs when two or more stations try to transmit at the same time over a shared half-duplex Ethernet medium. This mattered most in traditional Ethernet networks built on hubs or other shared media. Today most Ethernet networks use switches and full-duplex communication, which changes how devices access the network.
 
-## Procedure
+A collision is not caused simply by having two computers on the same network. It is caused by simultaneous transmissions on a shared half-duplex medium.
 
-### Practice run — hub topology
+## CSMA/CD
 
-1. Place PC0, PC1 and Hub-PT.
-2. Connect each PC's FastEthernet0 to a separate hub port with copper straight-through cables.
-3. Configure the IP addresses and masks above.
-4. On PC0, open **Desktop → Command Prompt** and run `ping 192.168.1.11`.
-5. Confirm connectivity. A successful ping proves communication, not that a collision occurred.
-6. Send traffic from both PCs and inspect Simulation mode and the event list if useful.
+Traditional shared half-duplex Ethernet uses **CSMA/CD**, Carrier Sense Multiple Access with Collision Detection.
 
-### Practice run — switched topology
+- **Carrier sense:** a device listens to the medium before transmitting.
+- **Multiple access:** multiple stations share access to the same medium.
+- **Collision detection:** a transmitting station monitors the medium to find out whether another transmission has interfered with its own.
 
-1. Set the hub aside and place a 2960 switch.
-2. Connect PC0 to Fa0/1 and PC1 to Fa0/2.
-3. Keep the same IP addresses and verify connectivity again.
-4. If the Packet Tracer switch CLI supports it, inspect the interfaces:
+The process:
+
+1. A station listens to find out whether the medium is available.
+2. If the medium is idle, it begins transmitting.
+3. If another station transmits at the same time, a collision can occur.
+4. The transmitting stations detect the collision, send a jam signal and stop transmitting.
+5. They wait a randomly determined backoff interval, then try again.
+
+## Network A — shared Ethernet with a hub
+
+```mermaid
+graph TD
+  hub["Hub"]
+  pc0["PC0"]
+  pc1["PC1"]
+  pc0 --- hub
+  pc1 --- hub
+```
+
+The hub operates at the physical layer, Layer 1 of the OSI model. Unlike a switch, it does not examine destination MAC addresses to make forwarding decisions. It repeats incoming signals out its other ports, so both computers share **one collision domain**. If PC0 and PC1 transmit at the same time, a collision can occur.
+
+### What I did
+
+1. Configured PC0 and PC1 in the same IPv4 /24 subnet (Desktop → IP Configuration on each PC).
+2. Pinged PC1 from PC0: replies received.
+3. Pinged PC0 from PC1: replies received.
+
+### What it shows
+
+PC0 and PC1 can communicate across the shared segment. A successful ping does not, by itself, prove that a collision occurred. This topology shows the shared-medium environment in which collisions are relevant.
+
+## Network B — switched Ethernet
+
+```mermaid
+graph TD
+  sw["Cisco 2960 switch"]
+  pc0["PC0"]
+  pc1["PC1"]
+  pc0 ---|Fa0/1| sw
+  pc1 ---|Fa0/2| sw
+```
+
+The hub is replaced with a Cisco 2960 switch. A switch forwards Ethernet frames based on MAC address information; it does not repeat every incoming signal to every other port. **Each switch port is a separate collision domain**, so this topology has two collision domains where the hub had one.
+
+In normal full-duplex operation each connected device can transmit and receive at the same time. These are separate point-to-point links operating in full duplex, so traditional CSMA/CD collision handling is not required.
+
+### What I did
+
+On the switch CLI:
 
 ```
 show interfaces status
@@ -85,67 +83,33 @@ show interfaces fa0/1
 show interfaces fa0/2
 ```
 
-Look for link status and duplex in the actual output. Exact output depends on the simulated device and the Packet Tracer version.
+### What the output showed
 
-## Evidence rules
-
-| Kind of evidence | What it proves |
+| Command | Result |
 |---|---|
-| An explicit collision event or a genuine collision counter shown by the simulator or device | A collision occurred |
-| Successful ping replies or packet exchanges | Communication only |
-| The conceptual diagram in the guide | Illustration only, labeled as such |
+| `show interfaces status` | Fa0/1 (to PC0) and Fa0/2 (to PC1) both **connected**, in **VLAN 1**, duplex **auto**, speed **auto** |
+| `show interfaces fa0/1` | Physical layer **up**, line protocol **up**; MAC (burned-in) address shown; **full-duplex, 100 Mb/s** |
+| `show interfaces fa0/2` | Physical layer **up**, line protocol **up**; **full-duplex, 100 Mb/s** |
 
-**Platform boundary:** Packet Tracer may not expose authentic collision counters or reliably reproduce every legacy Ethernet behavior. No collision-counter changes are forced or fabricated in this lab, and no collision is claimed unless the simulator visibly shows it.
+Both PC links are up/up and running full duplex at 100 Mb/s, which matches the separate point-to-point links described above.
 
-## What the lab demonstrates
+## Reading collision counters
 
-| Characteristic | Hub / shared Ethernet | Switch / full-duplex Ethernet |
+When troubleshooting Ethernet interfaces, engineers may see collision-related counters. Read them in context:
+
+- Collisions are associated with half-duplex Ethernet.
+- A collision count on a legacy half-duplex shared segment is not the same as a CRC error, an input error or a general interface error.
+- A collision counter is not automatically evidence that a normal full-duplex switched link is having collisions.
+
+Understand the link type and duplex configuration first, then draw conclusions from interface statistics.
+
+## Summary
+
+| | Hub / shared Ethernet | Switch / switched Ethernet |
 |---|---|---|
-| Collision domain | One shared collision domain | Separate collision domain per switch port |
-| Typical duplex | Half-duplex | Full-duplex |
-| Transmit and receive | One direction at a time on the link | Simultaneous transmit and receive |
-| CSMA/CD | Relevant to shared half-duplex Ethernet | Not used on normal full-duplex links |
-| Device behavior | Repeats signals to other ports | Forwards frames using MAC address information |
+| Collision domain | One, shared by all ports | One per switch port |
+| Duplex | Half duplex: one direction at a time on a link | Full duplex: transmit and receive at the same time |
+| CSMA/CD | The historical collision-handling mechanism | Not required |
+| Forwarding | Repeats signals out other ports (Layer 1) | Forwards frames using MAC addresses |
 
-### CSMA/CD — the historical collision-handling process
-
-Carrier Sense Multiple Access with Collision Detection:
-
-1. **Carrier sense:** a station listens to find out whether the medium is idle.
-2. **Multiple access:** multiple stations share access to the same medium.
-3. **Collision detection:** a transmitting station detects when another transmission interferes.
-4. **Backoff:** after detecting a collision, stations send a jam signal, stop transmitting and wait a random interval.
-5. **Retry:** stations try again after the backoff interval.
-
-### Collision counters and errors
-
-Collisions are associated with half-duplex Ethernet. A collision count is not the same thing as a CRC/FCS error or a general input error. Identify the link type and duplex mode before interpreting interface statistics.
-
-## Verification
-
-The demonstration of both topologies is recorded in the [video walkthrough](https://youtu.be/FXWKDIW4OjI). This folder does not yet hold captured Packet Tracer output (ping results, `show interfaces` output or screenshots).
-
-Recording checklist from the guide:
-
-- Both topologies demonstrated
-- Hub and switch correctly identified
-- Shared collision domain explained
-- CSMA/CD explained
-- Half-duplex and full-duplex distinguished
-- Packet Tracer evidence kept separate from conceptual animation
-- No fabricated collision counters or events presented
-
-## Interview readiness
-
-**Why can two computers connected to a hub experience collisions?**
-Because they share a half-duplex Ethernet medium. Simultaneous transmissions can interfere with one another.
-
-**Why don't normal full-duplex switched Ethernet links use CSMA/CD?**
-Because each device has a dedicated point-to-point link that supports simultaneous transmission and reception. There is no shared-medium collision-handling requirement.
-
-**Does every collision produce a CRC error?**
-No. A collision and a CRC/FCS error are different conditions and are not interchangeable troubleshooting indicators.
-
-## Key takeaway
-
-Identify the medium. Understand the duplex mode. Interpret the evidence.
+**Key takeaway:** Ethernet collisions belong to the shared half-duplex environment. Modern switched full-duplex Ethernet works differently because each device has its own point-to-point connection to the switch. Understand the underlying communication environment before interpreting interface statistics or diagnosing network problems.
