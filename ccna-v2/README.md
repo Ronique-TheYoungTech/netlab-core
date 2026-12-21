@@ -8,3 +8,4 @@ Labs that follow the CCNA 200-301 v2.0 exam objectives in order, one lab per obj
 |---|---|---|---|
 | [Lab 01](lab01-ethernet-collisions/) | 1.1 | Ethernet collisions: hubs, switches and CSMA/CD | [Watch](https://youtu.be/FXWKDIW4OjI) |
 | [Lab 02](lab02-interface-errors/) | 1.1 | Interface errors: speed, duplex, packet statistics and error counters | [Watch](https://youtu.be/Mlb16nXg3l8) |
+| [Lab 03](lab03-duplex-mismatch/) | 1.1 | Duplex mismatch: half vs. full duplex, a controlled test and what the simulator showed | Coming soon |

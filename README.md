@@ -34,6 +34,7 @@ A separate series that follows the new CCNA v2.0 exam objectives in order, each 
 |---|---|---|---|
 | [Lab 01](ccna-v2/lab01-ethernet-collisions/) | 1.1 | Ethernet collisions: hub vs switch, shared half-duplex collision domain, CSMA/CD, and why switched full-duplex links don't use it | Packet Tracer files, `show interfaces` results, video walkthrough |
 | [Lab 02](ccna-v2/lab02-interface-errors/) | 1.1 | Interface errors: reading speed, duplex, packet statistics and error counters on both ends of a switch-to-switch link, and what zero errors does not prove | Packet Tracer file, `show interfaces` output from both switches, video walkthrough |
+| [Lab 03](ccna-v2/lab03-duplex-mismatch/) | 1.1 | Duplex mismatch: a controlled full/half test on both ends of one link, restore and verify, and an honest record of what Packet Tracer did and did not reproduce | `show interfaces` output from both switches at every stage |
 
 ## How the labs are documented
 
