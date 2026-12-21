@@ -1,10 +1,10 @@
 # CCNA v2.0 Lab 03 — Duplex Mismatch
 
-![CCNA Lab 03: Duplex Mismatch](thumbnail.jpg)
+[![CCNA Lab 03: Duplex Mismatch](thumbnail.jpg)](https://youtu.be/snVVUKRG3to)
 
 **Young Technologies · CCNA 200-301 v2.0 · Objective 1.1** — what half-duplex and full-duplex mean, why both ends of an Ethernet link must use compatible duplex settings, and how to test a mismatch without claiming more than the simulator shows.
 
-**Video walkthrough:** coming soon
+**Video walkthrough:** [CCNA Lab 03: Duplex Mismatch Explained | Half vs Full Duplex in Packet Tracer](https://youtu.be/snVVUKRG3to)
 
 ## Files
 
