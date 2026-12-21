@@ -8,6 +8,7 @@
 
 | File | What it is |
 |---|---|
+| [duplex-mismatch.pkt](duplex-mismatch.pkt) | The lab topology: Switch A and Switch B (Cisco 2960-24TT) on one link, Fa0/1 to Fa0/1. Opens in Cisco Packet Tracer |
 | [show-interfaces-fa0-1.txt](show-interfaces-fa0-1.txt) | Output from both switches at every stage: baseline, mismatch, after the change, restore, final check |
 
 ## Topology
