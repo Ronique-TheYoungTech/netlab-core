@@ -22,9 +22,9 @@ Full build and rebuild steps: [docs/lab-build.md](docs/lab-build.md).
 | [L02](labs/L02-addressing-plan/) | Enterprise addressing plan (IPv4 + IPv6) | Hierarchical, summarizable addressing for a four-site company, with per-VLAN sizing and headroom | Addressing workbook, summarization math |
 | [L03](labs/L03-baseline-template/) | Baseline hardening template | Generating a secure "golden config" for Cisco devices with Python and Jinja2 | Template, render script, generated config |
 | [L04](labs/L04-vlans-trunking-routing/) | VLANs, 802.1Q trunking, inter-VLAN routing | Six VLANs across three switches, native VLAN moved off VLAN 1, routing done two ways (router-on-a-stick, then SVIs) | Deploy scripts, reachability matrices, packet captures, failure log |
-| [L05](labs/L05-switchport-security/) | Switchport security suite | Attacking my own switch (rogue DHCP, ARP spoofing, MAC flooding), then proving the defenses stop it | Before/after packet captures, failure log |
+| [L05](labs/L05-switchport-security/) | Switchport security suite (**in progress, attack 1 of 3 done**) | Attacking my own switch with a rogue DHCP server, then proving the defense stops it. ARP spoofing and MAC flooding are next. | Before/after packet captures, failure log |
 
-Labs L06–L12 complete Tier 0. Each lab is added here when it's finished and documented.
+L05 is still in progress. Labs L06–L12 complete Tier 0 and are added here as I work through them.
 
 ## CCNA 200-301 v2.0 labs
 
@@ -43,6 +43,10 @@ A separate series that follows the new CCNA v2.0 exam objectives in order, each 
 - **Verification**: tests and captures showing it works
 - **Failure log**: what went wrong, what I tried, and the fix
 - **Interview summary**: how I'd explain the lab and its design choices
+
+## How this repo is maintained
+
+I do the lab work myself. Documentation is drafted with AI assistance (Claude) from the commands, outputs and notes recorded during each session. Commits made with AI assistance either show Claude as the author or carry a `Co-Authored-By` line.
 
 ## Earlier work
 

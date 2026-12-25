@@ -2,6 +2,8 @@
 
 **APEX Lab Ladder · Tier 0 · YoungTech** — attack my own switch, capture the attacks working, enable defenses, then capture the same attacks failing.
 
+**Status:** In progress. Attack 1 (rogue DHCP) is done, with before and after captures. Attack 2 (ARP spoofing) and attack 3 (MAC flooding) are not done yet.
+
 ## Topology
 
 ```mermaid
